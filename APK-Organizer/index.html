@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — APK Organizer</title>
+  <meta name="description" content="Privacy Policy for APK Organizer, an Android utility for finding, inspecting, organizing, and managing Android application package files." />
+  <style>
+    :root {
+      --primary: #006C5B;
+      --on-primary: #FFFFFF;
+      --primary-container: #9EF2D9;
+      --primary-container-soft: rgba(158, 242, 217, 0.70);
+      --primary-badge-bg: rgba(0, 108, 91, 0.16);
+      --on-primary-container: #002019;
+      --on-primary-container-muted: rgba(0, 32, 25, 0.70);
+      --secondary-container: #E4E878;
+      --on-secondary-container: #1B1C00;
+      --surface: #FAFCF7;
+      --surface-card: rgba(243, 246, 241, 0.65);
+      --on-surface: #191C1A;
+      --on-surface-variant: #414944;
+      --outline-variant: rgba(193, 201, 192, 0.45);
+      --link-color: #006C5B;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #82D5BE;
+        --on-primary: #00382F;
+        --primary-container: #005144;
+        --primary-container-soft: rgba(0, 81, 68, 0.70);
+        --primary-badge-bg: rgba(130, 213, 190, 0.16);
+        --on-primary-container: #9EF2D9;
+        --on-primary-container-muted: rgba(158, 242, 217, 0.70);
+        --secondary-container: #444600;
+        --on-secondary-container: #E4E878;
+        --surface: #101412;
+        --surface-card: rgba(25, 28, 26, 0.75);
+        --on-surface: #E0E4DE;
+        --on-surface-variant: #C1C9C0;
+        --outline-variant: rgba(65, 73, 68, 0.55);
+        --link-color: #82D5BE;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .topbar-app {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--primary-badge-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hero header card matching PrivacyPolicyScreen */
+    .hero-card {
+      width: 100%;
+      border-radius: 28px;
+      background: linear-gradient(90deg, var(--primary-container), var(--primary-container-soft));
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-icon-wrap {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background-color: var(--primary-badge-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-primary-container);
+    }
+
+    .hero-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--on-primary-container-muted);
+    }
+
+    /* NoticeBox section card matching Common.kt */
+    .notice-box {
+      width: 100%;
+      border-radius: 16px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.005em;
+    }
+
+    .section-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .section-body p {
+      margin: 0 0 10px;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-body ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .section-body li {
+      margin-bottom: 8px;
+    }
+
+    .section-body li:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background-color: var(--primary-badge-bg);
+      color: var(--primary);
+    }
+
+    .section-body a {
+      color: var(--link-color);
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    /* Contact buttons matching Material 3 Button + FilledTonalButton */
+    .btn-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-tonal {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .footer-date {
+      margin: 4px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner {
+        padding: 14px 16px;
+      }
+      .container {
+        padding: 16px 16px 32px;
+      }
+      .hero-card {
+        padding: 20px;
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="topbar-title">Privacy Policy</h1>
+      <span class="topbar-app">APK Organizer</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="hero-card" aria-label="Privacy Policy Header">
+      <div class="hero-icon-wrap" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 11v5"/>
+          <circle cx="12" cy="8" r="0.8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="hero-title">Privacy Policy</h2>
+        <p class="hero-subtitle">APK Organizer</p>
+      </div>
+    </section>
+
+    <article class="notice-box">
+      <h3 class="section-title">1. About This Policy</h3>
+      <div class="section-body">
+        <p>This Privacy Policy explains how APK Organizer accesses and handles information when you use its Android app. APK Organizer is a local file-management utility for finding, inspecting, organizing, and managing Android application package files. The app does not require an account.</p>
+        <p>Privacy contact: <a href="mailto:Sajedurzero@gmail.com">Sajedurzero@gmail.com</a>.</p>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">2. Information the App Accesses</h3>
+      <div class="section-body">
+        <ul>
+          <li><strong>Package files and file details:</strong> When you scan or manage storage, the app accesses supported APK, XAPK, APKS, and AAB files and their names, locations, sizes, modification times, and package contents needed to display application names, package identifiers, versions, SDK details, signing information, and other file details. A SHA-256 hash is calculated when you use the related inspection feature.</li>
+          <li><strong>Installed app information:</strong> The Installed Apps feature reads information such as an installed app's name, package identifier, version, and application package when needed to show details or perform a backup you request. Android limits the apps visible to APK Organizer to the declared app-visibility queries.</li>
+          <li><strong>Your settings and annotations:</strong> Preferences such as display and sorting choices, excluded folders, backup-folder choice, and your favorites, tags, and notes are stored on the device.</li>
+          <li><strong>Operation diagnostics:</strong> The app keeps a rolling in-memory log of up to 500 recent operations and errors. Entries may include file paths, file or app names, and operation results. These entries are not sent to the developer and are cleared when the app process ends or when you clear the log.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">3. How Information Is Used</h3>
+      <div class="section-body">
+        <p>Information accessed by APK Organizer is used on your device to find and display package files, inspect their metadata, calculate hashes when requested, compare and organize files, manage favorites, tags and notes, create inventory exports, display installed apps, and carry out file or app actions that you select.</p>
+        <p>The app has no developer-operated account system, analytics service, advertising service, or data-collection server. APK Organizer does not send scanned file contents, file inventories, installed-app lists, settings, tags, notes, or operation logs to the developer.</p>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">4. Permissions and App Visibility</h3>
+      <div class="section-body">
+        <ul>
+          <li><strong>All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> This special Android access lets the app find and manage supported package files across shared device storage. It is used for the app's file-management features, including scanning, inspecting, renaming, moving, organizing, backing up, and deleting files when you choose those actions.</li>
+          <li><strong>Package deletion (<code>REQUEST_DELETE_PACKAGES</code>):</strong> Lets APK Organizer request an uninstall through Android's system confirmation screen after you select an app and choose to uninstall it. The app does not silently uninstall applications.</li>
+          <li><strong>App visibility:</strong> Android package-visibility queries let the app list launchable installed apps and find compatible apps for opening, installing, or sharing package files. This is used for the Installed Apps and file-handling features.</li>
+        </ul>
+        <p>APK Organizer does not declare permissions for contacts, location, camera, microphone, SMS, or call logs. The app does not declare the Android <code>INTERNET</code> permission.</p>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">5. Exports, Sharing, and Third-Party Services</h3>
+      <div class="section-body">
+        <ul>
+          <li><strong>Inventory exports:</strong> If you create a CSV, HTML, or TXT inventory, the file may contain package-file names and paths, app and package names, version details, file sizes and types, and installation status. It is written to the destination you select.</li>
+          <li><strong>Opening or sharing files:</strong> When you choose to open, install, or share a package file, APK Organizer passes the selected file to the Android system or to an app you select. A user-selected share or save destination may transfer or store that file outside APK Organizer. The selected app or storage provider handles it under its own terms. Email and Play Store links open the app you select; any message or information you provide is handled by that service.</li>
+          <li><strong>Installed app backups:</strong> When you request an installed-app backup, the app package is copied to the folder or destination you select. You control the resulting copy and any later sharing of it.</li>
+          <li><strong>Google Play in-app updates:</strong> The app uses the Google Play in-app update service to check for and apply updates. Google Play processes the information needed to provide that service under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+          <li>APK Organizer includes no advertising, analytics, or crash-reporting SDKs.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">6. Storage, Backups, and Security</h3>
+      <div class="section-body">
+        <ul>
+          <li>Settings, favorites, tags, notes, and small widget summary values are kept in the app's private preferences on your device. Temporary icon and share files use the app's cache.</li>
+          <li>Android backup and device-transfer rules include the app's SharedPreferences when the device's backup or transfer feature is enabled. This can include settings, favorites, tags, notes, and saved folder choices. Android may copy these preferences to the backup service associated with your device or transfer them to another device; Android and that service's settings and terms apply.</li>
+          <li>Package archives in shared storage and temporary cache files are not included by APK Organizer in its Android backup rules.</li>
+          <li>Private app data is protected by Android's app sandbox. When a file is passed to another app, Android's FileProvider grants temporary access to the selected file. Files saved or exported to shared storage are subject to the protections and access settings of that location.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">7. Retention and Your Choices</h3>
+      <div class="section-body">
+        <p>APK Organizer does not maintain a developer-operated account or server-side copy of the information described in this policy. Files you manage remain in their storage locations unless you choose to move or delete them. You can clear operation logs in the app, remove favorites, tags, or notes using the app's controls, and delete or empty files using the available file-management features.</p>
+        <p>Clearing APK Organizer's app storage or uninstalling the app removes its private on-device data and cache. Android-managed backups may remain available for restoration according to your device and backup-service settings. Exports and backups saved outside the app remain at their selected destinations until you delete them there.</p>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">8. Children and Policy Updates</h3>
+      <div class="section-body">
+        <p>APK Organizer is a general-purpose file utility and is not specifically directed to children. The app does not knowingly collect personal information from children.</p>
+        <p>This policy may be updated when the app's features or privacy practices change. The current revision date appears below.</p>
+      </div>
+    </article>
+
+    <article class="notice-box">
+      <h3 class="section-title">9. Contact</h3>
+      <div class="section-body">
+        <p>For questions about this Privacy Policy or APK Organizer's privacy practices, contact the app's privacy contact:</p>
+      </div>
+      <div class="btn-stack">
+        <a class="btn btn-primary" href="mailto:Sajedurzero@gmail.com">
+          <span>Sajedurzero@gmail.com</span>
+        </a>
+        <a class="btn btn-tonal" href="https://play.google.com/store/apps/details?id=com.apkorganizer" target="_blank" rel="noopener noreferrer">
+          <span>APK Organizer on Google Play</span>
+        </a>
+      </div>
+    </article>
+    <p class="footer-date">Effective &amp; Last Updated: November 21, 2026</p>
+  </main>
+</body>
+</html>
