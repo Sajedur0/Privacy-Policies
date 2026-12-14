@@ -1,207 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policies - App List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="Find the privacy policy for our apps.">
+  <title>Privacy Center · App Policies</title>
   <style>
     :root {
-      --bg-color: #0a0a0f;
-      --card-bg: #1a1a24;
-      --text-color: #fff;
-      --muted-color: #888;
-      --accent-color: #ff6b35;
-      --border-color: #2a2a3a;
+      color-scheme: light;
+      --page: #f5f6fa;
+      --surface: rgba(255, 255, 255, .82);
+      --surface-solid: #fff;
+      --text: #171923;
+      --muted: #737789;
+      --line: #e9eaf0;
+      --accent: #6857e8;
+      --accent-soft: #efedff;
+      --shadow: 0 16px 45px rgba(28, 32, 58, .07);
     }
-
-    [data-theme="light"] {
-      --bg-color: #f8f9fa;
-      --card-bg: #ffffff;
-      --text-color: #1a1a1a;
-      --muted-color: #666;
-      --accent-color: #ff6b35;
-      --border-color: #e0e0e0;
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11121a;
+      --surface: rgba(27, 29, 41, .84);
+      --surface-solid: #1b1d29;
+      --text: #f4f4fa;
+      --muted: #a0a3b4;
+      --line: #303242;
+      --accent: #a49aff;
+      --accent-soft: #2a2746;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .22);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       min-height: 100vh;
-      background: var(--bg-color);
-      color: var(--text-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      transition: background 0.3s ease, color 0.3s ease;
+      margin: 0;
+      padding: 32px 22px 24px;
+      background: radial-gradient(ellipse at 50% -15%, rgba(104,87,232,.13), transparent 52%), var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
     }
-
-    .container {
-      text-align: center;
-      color: var(--text-color);
-      max-width: 800px;
-      padding: 0 1rem;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, var(--accent-color), #fcc200);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      color: var(--muted-color);
-      margin-bottom: 2rem;
-    }
-
+    button, a { font: inherit; }
+    .page { width: min(100%, 1020px); margin: 0 auto; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 28px; }
     .theme-toggle {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: none;
-      border: none;
-      color: var(--muted-color);
-      font-size: 1.25rem;
-      cursor: pointer;
-      z-index: 100;
-      transition: color 0.3s ease;
+      display: inline-grid; width: 42px; height: 42px; place-items: center;
+      color: var(--muted); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; cursor: pointer; transition: .2s;
     }
-
-    .theme-toggle:hover {
-      color: var(--accent-color);
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .hero { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 17px;
+      padding: 7px 12px; color: var(--accent); background: var(--accent-soft);
+      border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
     }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-    }
-
+    .eyebrow svg { width: 15px; height: 15px; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; }
+    .intro { max-width: 500px; margin: 16px auto 0; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .section-heading h2 { margin: 0; font-size: 1rem; letter-spacing: -.015em; }
+    .count { color: var(--muted); font-size: .82rem; }
+    .apps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .app-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 2rem 1.5rem;
-      text-decoration: none;
-      color: var(--text-color);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-      display: flex;
-      flex-flow: column wrap;
-      align-items: flex-start;
+      position: relative; display: flex; min-height: 176px; flex-direction: column; align-items: flex-start;
+      padding: 21px; overflow: hidden; color: inherit; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: var(--shadow); backdrop-filter: blur(14px);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
     }
-
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-      border-color: var(--accent-color);
+    .app-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); box-shadow: 0 20px 44px rgba(35, 31, 78, .12); }
+    .app-card:focus-visible, .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .app-icon { width: 54px; height: 54px; margin-bottom: 17px; object-fit: cover; border-radius: 15px; background: var(--surface-solid); box-shadow: 0 4px 12px rgba(20, 20, 40, .09); }
+    .app-title { max-width: calc(100% - 24px); font-size: .98rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; }
+    .app-desc { margin-top: 5px; color: var(--muted); font-size: .82rem; }
+    .arrow { position: absolute; right: 19px; bottom: 20px; color: var(--muted); transition: color .2s, transform .2s; }
+    .arrow svg { display: block; width: 17px; height: 17px; }
+    .app-card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+    footer { padding-top: 35px; color: var(--muted); text-align: center; font-size: .78rem; }
+    @media (max-width: 720px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { margin-bottom: 34px; } }
+    @media (max-width: 460px) {
+      body { padding: 20px 16px; }
+      .topbar { margin-bottom: 23px; }
+      .hero { margin-bottom: 30px; }
+      .intro { font-size: .94rem; }
+      .apps-grid { gap: 11px; }
+      .app-card { min-height: 157px; padding: 16px; border-radius: 17px; }
+      .app-icon { width: 48px; height: 48px; margin-bottom: 13px; border-radius: 13px; }
+      .app-title { font-size: .88rem; }
+      .arrow { right: 14px; bottom: 16px; }
     }
-
-    .app-icon {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 0.75rem;
-      background: var(--border-color);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.75rem;
-      color: var(--accent-color);
-      margin-bottom: 0.25rem;
-    }
-
-    .app-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-      align-self: stretch;
-    }
-
-    .app-desc {
-      font-size: 0.75rem;
-      color: var(--muted-color);
-    }
-
-    .link-icon {
-      margin-left: 0.25rem;
-      transform: rotate(-45deg);
-      transition: transform 0.3s ease;
-      font-size: 0.6rem;
-    }
-
-    .app-card:hover .link-icon {
-      transform: rotate(-45deg) translateX(2px);
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 2rem; }
-      .apps-grid { gap: 1rem; }
-      .app-card { padding: 1.5rem 1rem; }
-      .app-icon { width: 48px; height: 48px; }
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
-    🌓
-  </button>
-  
-  <div class="container">
-    <h1>Privacy Policies</h1>
-    <p class="subtitle">Select an application to view its privacy policy</p>
-    
-    <div class="apps-grid">
-      <a href="https://sajedur0.github.io/Privacy-Policies/Disk-Partition-Calculator/" class="app-card">
-        <div class="app-icon">📊</div>
-        <div class="app-title">Disk Partition Calculator</div>
-        <div class="app-desc">Privacy Policy</div>
-        <span class="link-icon">→</span>
-      </a>
-
-      <a href="https://sajedur0.github.io/Privacy-Policies/Router-Page-Setup/" class="app-card">
-        <div class="app-icon">📡</div>
-        <div class="app-title">Router Page Setup</div>
-        <div class="app-desc">Privacy Policy</div>
-        <span class="link-icon">→</span>
-      </a>
-
-      <a href="https://sajedur0.github.io/Privacy-Policies/PinSaver-Video-Downloader/" class="app-card">
-        <div class="app-icon">📥</div>
-        <div class="app-title">PinSaver Video Downloader</div>
-        <div class="app-desc">Privacy Policy</div>
-        <span class="link-icon">→</span>
-      </a>
+  <main class="page">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
     </div>
-  </div>
-
+    <header class="hero">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Privacy Center</div>
+      <h1>Your privacy, <span style="color:var(--accent)">our priority.</span></h1>
+      <p class="intro">Choose an app below to read how it handles your information. Each policy is written for that app and its features.</p>
+    </header>
+    <section aria-labelledby="appsHeading">
+      <div class="section-heading"><h2 id="appsHeading">Explore our apps</h2><span class="count">6 privacy policies</span></div>
+      <div class="apps-grid">
+        <a href="Disk-Partition-Calculator/" class="app-card"><img class="app-icon" src="Disk-Partition-Calculator/logo.png" alt="" width="54" height="54"><span class="app-title">Disk Partition Calculator</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <a href="Router-Page-Setup/" class="app-card"><img class="app-icon" src="Router-Page-Setup/logo.png" alt="" width="54" height="54"><span class="app-title">Router Page Setup</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <a href="PinSaver-Video-Downloader/" class="app-card"><img class="app-icon" src="PinSaver-Video-Downloader/logo.png" alt="" width="54" height="54"><span class="app-title">PinSaver Video Downloader</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <a href="APK-Organizer/" class="app-card"><img class="app-icon" src="APK-Organizer/logo.png" alt="" width="54" height="54"><span class="app-title">APK Organizer</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <a href="Mic-to-Speaker/" class="app-card"><img class="app-icon" src="Mic-to-Speaker/logo.png" alt="" width="54" height="54"><span class="app-title">Mic to Speaker</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <a href="Tour%20Spend/" class="app-card"><img class="app-icon" src="Tour%20Spend/logo.svg" alt="" width="54" height="54"><span class="app-title">Tour Spend</span><span class="app-desc">Privacy Policy</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+      </div>
+    </section>
+    <footer>App privacy policies · Updated as each app evolves</footer>
+  </main>
   <script>
-    // Theme toggle functionality
-    const themeToggle = document.getElementById('themeToggle');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    // Set initial theme based on system preference
-    if (prefersDarkScheme.matches) {
-      document.body.setAttribute('data-theme', 'dark');
-    } else {
-      document.body.setAttribute('data-theme', 'light');
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      icon.innerHTML = dark
+        ? '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
     }
-    
-    // Toggle theme on button click
-    themeToggle.addEventListener('click', () => {
-      if (document.body.getAttribute('data-theme') === 'dark') {
-        document.body.setAttribute('data-theme', 'light');
-      } else {
-        document.body.setAttribute('data-theme', 'dark');
-      }
-    });
+    setTheme(preference.matches ? 'dark' : 'light');
+    toggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   </script>
 </body>
 </html>
