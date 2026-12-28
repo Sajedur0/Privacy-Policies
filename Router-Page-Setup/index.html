@@ -136,7 +136,7 @@
       </svg>
       <h1 class="header-title">Privacy Policy</h1>
       <div class="header-divider"></div>
-      <p class="section-content" style="margin-top:16px;">Last updated: October 4, 2026</p>
+      <p class="section-content" style="margin-top:16px;">Last updated: December 28, 2026</p>
     </div>
 
     <div class="section">
@@ -175,10 +175,10 @@
         <p class="section-content">Some data is written to the App's private storage on your device, and never leaves it:</p>
         <ul class="section-list">
           <li>Settings &mdash; your theme, your desktop or mobile view choice, and your list of Ping Test servers.</li>
-          <li>Browser data &mdash; cookies, cached pages, saved router login details, and page history for the router pages you open. Third-party cookies are blocked.</li>
-          <li>Download approvals &mdash; the addresses of routers whose unencrypted or unverified-certificate download you have explicitly allowed. The App does not keep a list of the files you have downloaded.</li>
+          <li>Browser data &mdash; cookies, cached pages, site storage, and page history for the router pages you open. Third-party cookies are blocked.</li>
+          <li>Download approvals &mdash; the addresses of routers whose unencrypted or unverified-certificate download you have explicitly allowed are held in memory only, and are forgotten when you switch Wi-Fi networks or close the App. The App does not keep a list of the files you have downloaded.</li>
         </ul>
-        <p class="section-content" style="margin-top:12px;">You can erase your browsing data at any time without uninstalling: use "Cookie Clean" in the Router tab menu to remove cookies, cached pages, the saved router login and page history. The download approvals are removed by clearing the App's data from Android Settings, or by uninstalling the App. The App's data is excluded from Android cloud backup, so it is never uploaded to your Google account.</p>
+        <p class="section-content" style="margin-top:12px;">You can erase your browsing data at any time without uninstalling: use "Cookie Clean" in the Router tab menu to remove cookies, cached pages, site storage and page history. Passwords saved in your password manager are not removed; delete them there. The App's data is excluded from Android cloud backup, so it is never uploaded to your Google account.</p>
       </div>
     </div>
 
@@ -194,7 +194,9 @@
         <ul class="section-list">
           <li>Internet, Wi-Fi state and network state &mdash; to load your router's admin page and show connection and signal details.</li>
           <li>Change network state &mdash; to hold your router's Wi-Fi network active while mobile data is switched on, so the admin page stays reachable. This does not change any setting on your router.</li>
-          <li>Notifications (Android 13 and higher) &mdash; to show download progress and results. This is the only permission the App ever prompts for, and it is asked for when you start a download.</li>
+          <li>Local network access (Android 17 and higher) &mdash; to reach your router and other devices you choose on your own network. The App asks for it when it first opens.</li>
+          <li>Basic phone state (Android 13 and higher) &mdash; to show whether your data SIM is on 4G, 5G or another network. It does not give access to your phone number, calls or device identifiers.</li>
+          <li>Notifications (Android 13 and higher) &mdash; to show download progress and results. It is asked for when you start a download.</li>
           <li>Storage (Android 9 and below) &mdash; to save files you download from your router.</li>
         </ul>
         <p class="section-content" style="margin-top:12px;">The App does not request or use Location, and it does not read your Wi-Fi network's name (SSID) or your router's MAC address &mdash; Android releases those only to apps that hold location access, so the App leaves them alone. The Wi-Fi tab shows the connection state plus the radio and addressing details that need no permission: signal strength, link speed, band, channel, IP address, subnet, gateway and DHCP lease.</p>
@@ -210,7 +212,7 @@
       <div class="section-body">
         <h2 class="section-title">Local Network Access</h2>
         <p class="section-content">Talking to devices on your own local network is the core of what this App does, and it never leaves that network unless you ask it to.</p>
-        <p class="section-content" style="margin-top:12px;">When the App opens it looks for the gateway address of the network you are on and loads your router's admin page; if that address does not answer, it tries other common gateway addresses on the same subnet. It also reads Wi-Fi details and shows them to you: signal strength, link speed, band, channel, the IP address, subnet and gateway your device was given, the DHCP server and lease, and whether the connection is metered or has internet access. The Signal tab samples the signal once a second while the App is open, draws those readings as a rolling graph with minimum, average and maximum values, and estimates how far you are from the router from the signal strength alone. All of it is displayed on your device only and is never sent to us, and the samples are kept in memory only &mdash; they are gone when the App closes.</p>
+        <p class="section-content" style="margin-top:12px;">When the App opens it looks for the gateway address of the network you are on and loads your router's admin page; if that address does not answer, it tries other common gateway addresses on the same subnet. It also reads Wi-Fi details and shows them to you: signal strength, link speed, band, channel, the IP address, subnet and gateway your device was given, the DHCP server and lease, and whether the connection is metered or has internet access. The Signal tab samples the signal once a second while the App is open, draws those readings as a rolling graph with minimum, average and maximum values, and estimates how far you are from the router from the signal strength alone. For the SIM currently used for mobile data, the Wi-Fi and Signal tabs also show the operator name, network type, signal strength and roaming state. All of it is displayed on your device only and is never sent to us, and the samples are kept in memory only &mdash; they are gone when the App closes.</p>
         <p class="section-content" style="margin-top:12px;">The App does not read the network's name, the router's MAC address or your device's Wi-Fi MAC address. Discovery is limited to addresses on the subnet your device is already joined to. The App does not scan other networks or the internet, and it does not build a picture of your home network.</p>
         <p class="section-content" style="margin-top:12px;">The Ping Test feature, which only runs when you start it from the Settings tab, sends standard ping requests to the hosts you choose &mdash; by default public DNS resolvers such as 8.8.8.8 and 1.1.1.1 &mdash; to measure latency. Those hosts see the connection from your device under their own privacy policies.</p>
       </div>
@@ -251,7 +253,7 @@
       <div class="section-body">
         <h2 class="section-title">Data Security</h2>
         <p class="section-content">Because no information about you is collected or transmitted to us, we hold no user data and have nothing to secure on our side. There is no developer-operated server anywhere in the App's design.</p>
-        <p class="section-content" style="margin-top:12px;">Anything you type into the pages you open &mdash; including your router's username and password &mdash; is sent by Android's WebView straight to that site over the connection the site itself uses. It is handled by that site alone and is never read, logged or stored by the App. A saved router login is kept in Android's WebView credential store on your device, and is deleted by "Cookie Clean".</p>
+        <p class="section-content" style="margin-top:12px;">Anything you type into the pages you open &mdash; including your router's username and password &mdash; is sent by Android's WebView straight to that site over the connection the site itself uses. It is handled by that site alone and is never read, logged or stored by the App. If you choose to save a router password, it is saved by the autofill or password manager service you use on your device (for example Google Password Manager), under that service's own privacy policy.</p>
         <p class="section-content" style="margin-top:12px;">Files you download from your router are written straight to your device and are never uploaded anywhere by us. Router admin pages usually present a self-signed certificate; for local-network addresses the App pins that certificate (trust on first use) and refuses any different certificate afterwards, while everything outside the local network keeps the standard Android certificate validation. Installable app packages such as .apk files are never downloaded. If you restore a router backup you have selected yourself, it is handed to the page you chose and handled there.</p>
       </div>
     </div>
@@ -280,7 +282,7 @@
         <ul class="section-list">
           <li>Erase browsing data at any time with "Cookie Clean" in the Router tab menu.</li>
           <li>Revoke any permission from Android Settings → Apps → Router Page Setup → Permissions. Features that depend on a permission will stop working; the rest of the App keeps running.</li>
-          <li>Clear the App's data, or uninstall it, to remove everything it has stored, including the download approvals listed above.</li>
+          <li>Clear the App's data, or uninstall it, to remove everything it has stored.</li>
         </ul>
         <p class="section-content" style="margin-top:12px;">We hold no server-side information, so there is nothing for us to export, correct or delete on request. If you contact us asking us to delete your information, we will confirm that we never received it in the first place.</p>
       </div>
